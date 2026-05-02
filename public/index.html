@@ -1,21 +1,140 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trabajo Cloud</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #222;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      color: #1e3c72;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #555;
+      font-size: 18px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 180px;
+      background: #f3f7ff;
+      border-left: 5px solid #2a5298;
+      padding: 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      color: #1e3c72;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    input {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background: #1e3c72;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #2a5298;
+    }
+
+    h2 {
+      color: #1e3c72;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f8f9fc;
+      margin-bottom: 10px;
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 4px solid #2a5298;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #777;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
 
-  <h1>Mi App Cloud</h1>
+  <div class="container">
+    <div class="header">
+      <h1>Arquitectura Cloud Completa</h1>
+      <p>Aplicación web conectada a Neon PostgreSQL y desplegada en Render</p>
+    </div>
 
-  <form id="formulario">
-    <input type="text" id="nombre" placeholder="Nombre" required>
-    <input type="text" id="descripcion" placeholder="Descripción" required>
-    <button type="submit">Guardar</button>
-  </form>
+    <div class="cards">
+      <div class="card">Render: Aplicación Web</div>
+      <div class="card">Neon: Base de Datos</div>
+      <div class="card">AWS EC2: Servidor Linux</div>
+    </div>
 
-  <h2>Datos guardados</h2>
-  <ul id="lista"></ul>
+    <form id="formulario">
+      <input type="text" id="nombre" placeholder="Ingrese nombre" required>
+      <input type="text" id="descripcion" placeholder="Ingrese descripción" required>
+      <button type="submit">Guardar registro</button>
+    </form>
+
+    <h2>Registros guardados</h2>
+    <ul id="lista"></ul>
+
+    <div class="footer">
+      Proyecto final de Arquitectura Cloud
+    </div>
+  </div>
 
   <script>
     const lista = document.getElementById("lista");
@@ -28,7 +147,7 @@
 
       data.forEach(d => {
         const li = document.createElement("li");
-        li.textContent = d.nombre + " - " + d.descripcion;
+        li.innerHTML = `<strong>${d.nombre}</strong><br>${d.descripcion}`;
         lista.appendChild(li);
       });
     }
@@ -45,6 +164,7 @@
         body: JSON.stringify({ nombre, descripcion })
       });
 
+      document.getElementById("formulario").reset();
       cargar();
     });
 
