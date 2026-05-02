@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabajo Cloud</title>
+</head>
+<body>
+
+  <h1>Mi App Cloud</h1>
+
+  <form id="formulario">
+    <input type="text" id="nombre" placeholder="Nombre" required>
+    <input type="text" id="descripcion" placeholder="Descripción" required>
+    <button type="submit">Guardar</button>
+  </form>
+
+  <h2>Datos guardados</h2>
+  <ul id="lista"></ul>
+
+  <script>
+    const lista = document.getElementById("lista");
+
+    async function cargar() {
+      const res = await fetch("/registros");
+      const data = await res.json();
+
+      lista.innerHTML = "";
+
+      data.forEach(d => {
+        const li = document.createElement("li");
+        li.textContent = d.nombre + " - " + d.descripcion;
+        lista.appendChild(li);
+      });
+    }
+
+    document.getElementById("formulario").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value;
+      const descripcion = document.getElementById("descripcion").value;
+
+      await fetch("/registros", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, descripcion })
+      });
+
+      cargar();
+    });
+
+    cargar();
+  </script>
+
+</body>
+</html>
